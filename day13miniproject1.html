@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Product Catalog</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f9f9f9;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.product {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  width: 180px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product:hover {
+  background: #f0f0f0;
+  transform: scale(1.05);
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+<body>
+  <h1>E-Commerce Product Catalog</h1>
+
+  <div class="controls">
+    <label>Filter by price below: 
+      <input type="number" id="priceFilter" value="500" /> 
+      <button id="filterBtn">Filter</button>
+    </label>
+
+    <label>Sort by:
+      <select id="sortSelect">
+        <option value="none">None</option>
+        <option value="lowToHigh">Price: Low to High</option>
+        <option value="highToLow">Price: High to Low</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="productList" class="product-list"></div>
+
+  <!-- Modal for Product Details -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalName"></h2>
+      <p><strong>Price:</strong> $<span id="modalPrice"></span></p>
+      <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+    </div>
+  </div>
+
+  <script src="day13miniprojects1.js"></script>
+</body>
+</html>
